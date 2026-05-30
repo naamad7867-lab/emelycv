@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>קורות חיים — אמלי כהן | שחקנית</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      direction: rtl;
+      --f: 'Rubik', sans-serif;
+
+      /* Palette — Deep Indigo / Soft Violet / Clean White */
+      --c-sidebar:    #F1F5F9;
+      --c-main:       #FFFFFF;
+      --c-photo:      #CBD5E1;
+      --c-name:       #1E293B;
+      --c-heading:    #1E293B;
+      --c-underline:  #6366F1;
+      --c-text:       #0F172A;
+      --c-meta:       #64748B;
+      --c-year:       #6366F1;
+      --c-divider:    #E2E8F0;
+      --c-tag-bg:     rgba(99,102,241,0.10);
+      --c-notice-bg:  #6366F1;
+      --c-notice-txt: #FFFFFF;
+      --c-accent:     #6366F1;
+
+      --s1: 0.25rem;
+      --s2: 0.5rem;
+      --s3: 0.75rem;
+      --s4: 1rem;
+      --s5: 1.5rem;
+      --s6: 2rem;
+      --s7: 3rem;
+    }
+
+    html { font-size: 15px; background: #1E293B; }
+
+    body {
+      font-family: var(--f);
+      line-height: 1.65;
+      max-width: 210mm;
+      margin-inline: auto;
+      background: var(--c-main);
+      box-shadow: 0 8px 80px rgba(15,23,42,0.35);
+    }
+
+    /* ── Two-column layout ──────────────────────────────────────────────── */
+    .resume-layout {
+      display: grid;
+      grid-template-columns: 36% 64%;
+      align-items: start;
+    }
+
+    /* ── Sidebar (right in RTL) ─────────────────────────────────────────── */
+    .sidebar {
+      background: var(--c-sidebar);
+      min-height: 100vh;
+      border-inline-end: 1px solid var(--c-divider);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .photo-area {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: var(--c-photo);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: var(--s1);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .headshot-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .headshot-notice {
+      background: var(--c-notice-bg);
+      color: var(--c-notice-txt);
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.07em;
+      padding: var(--s2) var(--s3);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .sidebar-inner { padding: var(--s5) var(--s4); }
+
+    /* ── Contact section — framed card ─────────────────────────────────── */
+    section[aria-label="פרטי קשר"] {
+      background: #FFFFFF;
+      border: 1px solid var(--c-divider);
+      border-radius: 8px;
+      padding: 0.85rem 1rem 0.7rem;
+      margin-block-end: var(--s5);
+      box-shadow: 0 1px 4px rgba(15,23,42,0.06);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    section[aria-label="פרטי קשר"] .section-title {
+      padding-block-start: 0;
+      margin-block-end: var(--s3);
+    }
+
+    /* ── Main column (left in RTL) ──────────────────────────────────────── */
+    .main-col { padding: var(--s6) var(--s5) var(--s6) var(--s5); }
+
+    /* ── Name block ─────────────────────────────────────────────────────── */
+    .name-block {
+      margin-block-end: var(--s5);
+      padding-block-end: var(--s4);
+      border-block-end: 2px solid var(--c-divider);
+    }
+
+    .name-text {
+      font-size: 3.4rem;
+      font-weight: 800;
+      line-height: 1.0;
+      color: var(--c-name);
+      letter-spacing: -0.02em;
+    }
+
+    .name-sub {
+      font-size: 0.8rem;
+      font-weight: 500;
+      color: var(--c-accent);
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      margin-block-start: var(--s2);
+    }
+
+    /* ── Section titles ─────────────────────────────────────────────────── */
+    .section-title {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--c-heading);
+      padding-block-end: var(--s2);
+      border-block-end: 2px solid var(--c-underline);
+      margin-block-end: var(--s4);
+      padding-block-start: var(--s5);
+    }
+
+    .sidebar-inner section:first-child .section-title,
+    .name-block + section .section-title { padding-block-start: 0; }
+
+    /* ── Contact ────────────────────────────────────────────────────────── */
+    .contact-line {
+      font-size: 0.82rem;
+      color: var(--c-text);
+      line-height: 1.95;
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+    }
+    .contact-line svg { color: var(--c-accent); opacity: 1 !important; }
+    .contact-line a { color: var(--c-text); text-decoration: none; }
+    .contact-line a:hover { color: var(--c-accent); text-decoration: underline; }
+
+    /* ── Physical data ──────────────────────────────────────────────────── */
+    .phys-row {
+      display: flex;
+      gap: var(--s2);
+      align-items: baseline;
+      padding-block: 0.22rem;
+      border-block-end: 1px solid var(--c-divider);
+      font-size: 0.8rem;
+    }
+    .phys-row:last-child { border-block-end: none; }
+    .phys-label {
+      font-weight: 600;
+      color: var(--c-heading);
+      white-space: nowrap;
+      flex-shrink: 0;
+      font-size: 0.76rem;
+      min-width: 5.5rem;
+    }
+    .phys-blank {
+      flex: 1;
+      color: var(--c-divider);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+    }
+    .phys-blank::after { content: '_ _ _ _ _ _ _ _ _'; }
+
+    /* ── Union ──────────────────────────────────────────────────────────── */
+    .union-line {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--c-heading);
+      line-height: 1.55;
+      background: rgba(99,102,241,0.08);
+      border-inline-start: 2.5px solid var(--c-accent);
+      padding: 0.4rem 0.65rem;
+      border-radius: 0 4px 4px 0;
+    }
+    .union-line::before { content: '◆  '; font-size: 0.58em; color: var(--c-accent); opacity: 0.85; }
+
+    /* ── Languages ──────────────────────────────────────────────────────── */
+    .lang-row {
+      font-size: 0.82rem;
+      padding-block: 0.35rem;
+      border-block-end: 1px solid var(--c-divider);
+    }
+    .lang-row:last-child { border-block-end: none; }
+    .lang-name { font-weight: 700; color: var(--c-heading); }
+    .lang-level {
+      color: var(--c-muted);
+      font-size: 0.78rem;
+      margin-inline-start: 0.6rem;
+    }
+
+    /* ── Military ───────────────────────────────────────────────────────── */
+    .mil-text {
+      font-size: 0.78rem;
+      color: var(--c-meta);
+      line-height: 1.75;
+      background: rgba(99,102,241,0.04);
+      border-radius: 6px;
+      padding: 0.5rem 0.65rem;
+    }
+    .mil-text strong {
+      display: block;
+      color: var(--c-heading);
+      font-weight: 700;
+      font-size: 0.8rem;
+      margin-block-start: 0.5rem;
+    }
+    .mil-text strong:first-child { margin-block-start: 0; }
+
+    /* ── Professional summary ───────────────────────────────────────────── */
+    .summary-text {
+      font-size: 0.93rem;
+      color: var(--c-text);
+      line-height: 1.78;
+    }
+
+    .summary-list {
+      list-style: none;
+      padding: 0;
+    }
+
+    .summary-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding-inline-start: 0.2rem;
+      padding-block: 0.05rem;
+      margin-bottom: 0;
+    }
+
+    .summary-list li:nth-child(even) {
+      background: #F8FAFC;
+      border-radius: 4px;
+    }
+
+    .summary-list li::before {
+      content: "★";
+      flex-shrink: 0;
+      font-size: 0.88em;
+      font-weight: 900;
+      color: var(--c-accent);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── Entry rows (year | content) ────────────────────────────────────── */
+    .entry-row {
+      display: flex;
+      gap: var(--s4);
+      margin-block-end: 0;
+      padding-block: 0.45rem;
+      padding-inline: 0.4rem 0.2rem;
+      align-items: flex-start;
+      border-block-end: 1px solid var(--c-divider);
+    }
+
+    .entry-row:last-of-type { border-block-end: none; }
+
+    .entry-row:not(.entry-row--active):nth-child(even) {
+      background: #F8FAFC;
+      border-radius: 4px;
+    }
+
+    .entry-yr {
+      font-size: 0.73rem;
+      font-weight: 600;
+      color: var(--c-year);
+      white-space: nowrap;
+      flex-shrink: 0;
+      min-width: 4rem;
+      padding-block-start: 0.2rem;
+      font-variant-numeric: tabular-nums;
+      text-align: start;
+    }
+
+    .entry-content { flex: 1; }
+
+    .entry-show {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--c-text);
+      line-height: 1.35;
+    }
+
+    .entry-role {
+      font-size: 0.79rem;
+      color: var(--c-meta);
+      line-height: 1.55;
+      margin-block-start: 0.12rem;
+    }
+
+    .entry-note {
+      font-size: 0.76rem;
+      color: var(--c-meta);
+      line-height: 1.45;
+      margin-block-start: 0.15rem;
+    }
+
+    /* ── Active / ongoing entries ────────────────────────────────────────── */
+    .entry-row--active {
+      background: rgba(99,102,241,0.06);
+      border-right: 3px solid var(--c-accent);
+      border-radius: 0 6px 6px 0;
+      padding: 0.6rem 0.75rem 0.6rem 0.5rem;
+      margin-inline-end: -0.75rem;
+      border-block-end: none;
+    }
+
+    .entry-row--active + .entry-row--active {
+      margin-block-start: 0.35rem;
+    }
+
+    .entry-row--active .entry-yr {
+      color: var(--c-accent);
+      font-weight: 700;
+      font-size: 0.78rem;
+    }
+
+    .entry-row--active .entry-show {
+      font-size: 0.97rem;
+      color: var(--c-heading);
+    }
+
+    .entry-row--active .entry-role {
+      color: var(--c-text);
+      font-weight: 500;
+    }
+
+    /* ── Active divider label ───────────────────────────────────────────── */
+    .active-divider {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      margin-block-start: var(--s5);
+      margin-block-end: 0.6rem;
+    }
+    .active-divider::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--c-divider);
+    }
+    .active-divider span {
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--c-accent);
+      white-space: nowrap;
+    }
+
+    .active-badge {
+      display: inline-block;
+      font-size: 0.63rem;
+      font-weight: 700;
+      color: #fff;
+      background: var(--c-accent);
+      border-radius: 3px;
+      padding: 0.05rem 0.35rem;
+      margin-inline-start: 0.4rem;
+      vertical-align: middle;
+      letter-spacing: 0.02em;
+      position: relative;
+      top: -1px;
+    }
+
+    .award-line {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--c-accent);
+      margin-block-start: 0.3rem;
+      display: block;
+    }
+    .award-line::before { content: '★  '; }
+
+    /* ── 2017 sub-shows ─────────────────────────────────────────────────── */
+    .sub-shows { margin-block-start: var(--s2); }
+
+    .sub-row {
+      display: flex;
+      gap: var(--s3);
+      font-size: 0.79rem;
+      padding-block: 0.25rem;
+      padding-inline: 0.3rem;
+      border-block-end: 1px dotted var(--c-divider);
+      align-items: baseline;
+    }
+    .sub-row:nth-child(even) { background: rgba(99,102,241,0.04); border-radius: 3px; }
+    .sub-row:last-child { border-block-end: none; }
+    .sub-name { font-weight: 600; color: var(--c-text); }
+    .sub-role { color: var(--c-meta); }
+
+    /* ── Education entry ────────────────────────────────────────────────── */
+    .edu-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--c-text);
+    }
+    .edu-sub {
+      font-size: 0.79rem;
+      color: var(--c-meta);
+      margin-block-start: 0.1rem;
+      line-height: 1.5;
+    }
+    .tech-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--s1);
+      margin-block-start: var(--s2);
+    }
+    .tech-tag {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--c-accent);
+      background: var(--c-tag-bg);
+      border: 1px solid rgba(99,102,241,0.25);
+      padding: 0.15em 0.6em;
+      border-radius: 3px;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── Special skills ─────────────────────────────────────────────────── */
+    .skill-row {
+      display: flex;
+      gap: var(--s3);
+      font-size: 0.82rem;
+      padding-block: 0.35rem;
+      padding-inline: 0.4rem;
+      border-block-end: 1px solid var(--c-divider);
+      align-items: baseline;
+    }
+    .skill-row:nth-child(even) { background: #F8FAFC; border-radius: 4px; }
+    .skill-row:last-child { border-block-end: none; }
+    .skill-name { font-weight: 700; color: var(--c-heading); min-width: 8rem; flex-shrink: 0; }
+    .skill-desc { color: var(--c-meta); font-size: 0.78rem; line-height: 1.45; }
+
+    /* ── References badge ───────────────────────────────────────────────── */
+    .refs-badge-wrap {
+      margin-block-start: var(--s5);
+      display: flex;
+      justify-content: flex-start;
+    }
+    .refs-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--c-accent);
+      background: var(--c-tag-bg);
+      border: 1px solid rgba(99,102,241,0.3);
+      border-radius: 20px;
+      padding: 0.3em 1em;
+      letter-spacing: 0.06em;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* ── Print ──────────────────────────────────────────────────────────── */
+    @media print {
+      /* דף */
+      @page { size: A4; margin: 0; }
+
+      /* בסיס */
+      html { font-size: 12.5px; }
+      body { max-width: 100%; box-shadow: none; margin: 0; }
+
+      /* Grid — כפייה מפורשת כדי שהדפדפן לא יתמוטט בהדפסה */
+      .resume-layout {
+        display: grid !important;
+        grid-template-columns: 36% 64% !important;
+      }
+
+      /* Sidebar — בלי min-height, הגובה נקבע לפי תוכן */
+      .sidebar { min-height: 0 !important; }
+
+      /* Entry rows — שמור יחידות שלמות, אל תחתוך באמצע */
+      .entry-row, .edu-title, .skill-row, .phys-row, .lang-row {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+
+      /* כותרת סקשן — תמיד עם הפסקה שאחריה, אף פעם לא בסוף עמוד */
+      .section-title {
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      /* הפסקה הראשונה אחרי כותרת לא תישאר לבד בעמוד הבא */
+      .section-title + * {
+        break-before: avoid;
+        page-break-before: avoid;
+      }
+
+      /* Orphans / widows — מינימום 3 שורות לפני/אחרי שבירת עמוד */
+      p, li {
+        orphans: 3;
+        widows: 3;
+      }
+
+      /* Entry rows — מנע wrap לא רצוי */
+      .entry-row {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        align-items: flex-start !important;
+      }
+
+      /* צבעי רקע ותמונות — חיוני, Chrome חוסם אותם כברירת מחדל */
+      .sidebar,
+      .photo-area,
+      .headshot-notice,
+      .resume-footer,
+      .tech-tag,
+      .active-badge,
+      .entry-row--active,
+      section[aria-label="פרטי קשר"],
+      .mil-text,
+      .lang-level,
+      .union-line {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+      }
+
+      /* ביטול float וקישורים */
+      * { float: none !important; }
+      a { color: inherit !important; text-decoration: none !important; }
+
+      /* Bullets — force star visible in print */
+      .summary-list li::before {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+        color-adjust: exact !important;
+        color: var(--c-accent) !important;
+      }
+
+      .refs-badge-wrap { break-inside: avoid; page-break-inside: avoid; }
+
+      /* הוראות משחק ובימוי — תמיד מתחיל בעמוד חדש עם רווח מלמעלה */
+      .section--page2 {
+        break-before: page !important;
+        page-break-before: always !important;
+      }
+      .section--page2 .section-title {
+        padding-block-start: 2.5rem !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="resume-layout">
+
+  <!-- ════════════════ SIDEBAR (right in RTL) ═══════════════════════════════ -->
+  <aside class="sidebar" role="complementary">
+
+    <!-- Photo -->
+    <div class="photo-area">
+      <img src="JuneQueenEnergy.JPG" alt="אמלי כהן — תמונת ראש מקצועית" class="headshot-img">
+    </div>
+
+    <div class="sidebar-inner">
+
+      <!-- Contact -->
+      <section aria-label="פרטי קשר">
+        <h2 class="section-title">פרטי קשר</h2>
+        <div class="contact-line" dir="rtl">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.65"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.27h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.9a16 16 0 0 0 6.18 6.18l.98-.98a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          050-8668873
+        </div>
+        <div class="contact-line">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.65"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          <a href="mailto:emelychoen@gmail.com">emelychoen@gmail.com</a>
+        </div>
+        <div class="contact-line">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;opacity:0.65"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          תל אביב
+        </div>
+      </section>
+
+      <!-- Union -->
+      <section aria-label="חברות מקצועית">
+        <h2 class="section-title">חברות מקצועית</h2>
+        <div class="union-line">חברה בשח"ם<br>ארגון השחקנים בישראל</div>
+      </section>
+
+      <!-- Languages -->
+      <section aria-label="שפות" dir="rtl">
+        <h2 class="section-title">שפות</h2>
+        <div class="lang-row">
+          <span class="lang-name">עברית</span>
+          <span class="lang-level">שפת אם</span>
+        </div>
+        <div class="lang-row">
+          <span class="lang-name">אנגלית</span>
+          <span class="lang-level">יכולת עבודה מקצועית</span>
+        </div>
+      </section>
+
+      <!-- Military -->
+      <section aria-label="שירות צבאי">
+        <h2 class="section-title">שירות צבאי</h2>
+        <p class="mil-text">
+          <strong>מ"כית וסמלת טירונים</strong>בסיס ניצנים, 2008–2010
+          <strong>מש"קית אוכלוסיה</strong>פיקוד העורף, 2016
+          <strong>מילואים חילוץ והצלה</strong>עד 2021
+        </p>
+      </section>
+
+    </div>
+  </aside>
+
+  <!-- ════════════════ MAIN COLUMN (left in RTL) ════════════════════════════ -->
+  <main class="main-col" role="main">
+
+    <!-- Name -->
+    <div class="name-block">
+      <div class="name-text">אמלי כהן</div>
+      <div class="name-sub">שחקנית תיאטרון &nbsp;·&nbsp; מורה למשחק &nbsp;·&nbsp; במאית</div>
+    </div>
+
+    <!-- Profile -->
+    <section aria-label="פרופיל מקצועי">
+      <ul class="summary-text summary-list">
+        <li>שחקנית תיאטרון, בוגרת סטודיו למשחק ניסן נתיב.</li>
+        <li>ניסיון של מעל עשור על הבמות המובילות בישראל - הבימה, תיאטרון החאן, פסטיבל עכו, תמונע וצוותא.</li>
+        <li>מתמחה בדרמה, תיאטרון פיזי, קומדיה דל ארטה ואימפרוביזציה.</li>
+        <li>מורה למשחק ובמאית, מובילה תהליכים פדגוגיים יצירתיים לכל הגילאים.</li>
+      </ul>
+    </section>
+
+    <!-- Current Activity -->
+    <section aria-label="פעילות עכשווית">
+
+      <div class="active-divider"><span>&#x25C6;&nbsp; בימים אלה</span></div>
+
+      <div class="entry-row entry-row--active">
+        <span class="entry-yr" dir="ltr">2024</span>
+        <div class="entry-content">
+          <div class="entry-show">"המלך"</div>
+          <div class="entry-role">שחקנית &nbsp;|&nbsp; פסטיבל עכו &nbsp;|&nbsp; במאי: עמוס אורן</div>
+          <span class="award-line">פרס מקום ראשון על האנסאמבל</span>
+        </div>
+      </div>
+
+      <div class="entry-row entry-row--active">
+        <span class="entry-yr" dir="ltr">2021</span>
+        <div class="entry-content">
+          <div class="entry-show">"בוז'ולה"</div>
+          <div class="entry-role">שחקנית אנסמבל &nbsp;|&nbsp; האינקובטור · הבימה · צוותא</div>
+          <div class="entry-note">אנסמבל 13 שחקנים, בוגרי ניסן נתיב</div>
+        </div>
+      </div>
+
+      <div class="entry-row entry-row--active">
+        <span class="entry-yr" dir="ltr">2020</span>
+        <div class="entry-content">
+          <div class="entry-show">מורה למשחק — תוכנית גפ״ן</div>
+          <div class="entry-role">הובלת תהליכים פדגוגיים ב-8 בתי ספר שונים דרך חוויית התאטרון (מעין קיין)</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Acting experience -->
+    <section aria-label="ניסיון מקצועי בתיאטרון ובבמה">
+      <h2 class="section-title">ניסיון מקצועי בתיאטרון ובבמה</h2>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2021</span>
+        <div class="entry-content">
+          <div class="entry-show">"האפיקומן של הרצל"</div>
+          <div class="entry-role">שחקנית &nbsp;|&nbsp; הר הרצל &nbsp;|&nbsp; במאי: יאיר להמן</div>
+          <div class="entry-note">הצגה לכל המשפחה — 3 שחקנים</div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2020</span>
+        <div class="entry-content">
+          <div class="entry-show">"אין קצה חוט"</div>
+          <div class="entry-role">תפקיד ראשי: קארין &nbsp;|&nbsp; תיאטרון תמונע &nbsp;|&nbsp; מאת ובמאי: אלעד קונפינו</div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2019</span>
+        <div class="entry-content">
+          <div class="entry-show">"על אהבה אני רוצה להגיד"</div>
+          <div class="entry-role">שחקנית &nbsp;|&nbsp; במאי: אברהם שלום לוי</div>
+          <div class="entry-note">היכל התרבות גבעת שמואל · האינקובטור · צוותא 1 · קפה קאמרי</div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2019</span>
+        <div class="entry-content">
+          <div class="entry-show">קליפ "שיר לאהובה חרשת"</div>
+          <div class="entry-role">שחקנית &nbsp;|&nbsp; של עמית אולמן (פדרו גראס)</div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2018</span>
+        <div class="entry-content">
+          <div class="entry-show">"Restart"</div>
+          <div class="entry-role">שחקנית &nbsp;|&nbsp; תיאטרון החאן &nbsp;|&nbsp; במאי: גוליאלמו פאפא</div>
+          <div class="entry-note">הפקה משותפת: קומקום + <span dir="ltr">La Societa Civeta</span> (איטליה) — ללא מילים</div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2018</span>
+        <div class="entry-content">
+          <div class="entry-show">"עבודת הכהן" (על לאונרד כהן)</div>
+          <div class="entry-role">זמרת ושחקנית &nbsp;|&nbsp; הבימה · האינקובטור ירושלים &nbsp;|&nbsp; במאי: ברוך ברנר</div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2018</span>
+        <div class="entry-content">
+          <div class="entry-show">"הפלאפל של גבאי"</div>
+          <div class="entry-role">תפקיד ראשי: סנדי &nbsp;|&nbsp; צוותא &nbsp;|&nbsp; במאי: חיים אלקובי</div>
+          <span class="award-line">פרס השחקנית הטובה ביותר + מקום ראשון — פסטיבל ביכורים חדרה</span>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2017</span>
+        <div class="entry-content">
+          <div class="entry-show">שנה ג' — ניסן נתיב</div>
+          <div class="sub-shows" style="font-size:0.79rem;line-height:1.65;color:var(--c-text);">
+            <span class="sub-name">"עבודת הכהן"</span> <span class="sub-role">זמרת ושחקנית | במאי: ברוך ברנר</span>
+            &nbsp;·&nbsp;
+            <span class="sub-name">"צילינדר"</span> <span class="sub-role">בטינה | במאי: מישה לוריא</span>
+            &nbsp;·&nbsp;
+            <span class="sub-name">"המלך אובו"</span> <span class="sub-role">אמא אובו | במאית: ברכי ליפשיץ</span>
+            &nbsp;·&nbsp;
+            <span class="sub-name">"בילי B"</span> <span class="sub-role">דונה | במאי: בני אלדר וקאי קורבלניקוב</span>
+            &nbsp;·&nbsp;
+            <span class="sub-name">"האידיוטים"</span> <span class="sub-role">ג'וזפין | במאי: איגור ברזין</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2016</span>
+        <div class="entry-content">
+          <div class="entry-show">"הדייג ודג הזהב"</div>
+          <div class="entry-role">הצגת יחיד &nbsp;|&nbsp; פרויקט סיפורי ילדים</div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2015</span>
+        <div class="entry-content">
+          <div class="entry-show">"האבנים הצבעוניות"</div>
+          <div class="entry-role">שחקנית &nbsp;|&nbsp; פסטיבל ישראל, ירושלים</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Teaching & Directing -->
+    <section aria-label="הוראת משחק ובימוי">
+      <h2 class="section-title">הוראת משחק ובימוי</h2>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2018–2019</span>
+        <div class="entry-content">
+          <div class="entry-show">מורה למשחק — ״מרכז הבמה״, גן יבנה</div>
+          <div class="entry-role">בימוי "דירה להשכיר" לכיתות ו' + ערב יצירות עצמאיות לכיתה י"ב</div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr"> </span>
+        <div class="entry-content">
+          <div class="entry-show">מורה למשחק בבתי ספר</div>
+          <div class="entry-role" style="line-height:1.7">
+            <strong>רבקה גובר</strong> (נהורה) &nbsp;·&nbsp;
+            <strong>אורט הנרי רוסן</strong> (אשקלון) &nbsp;·&nbsp;
+            <strong>מכל״ל</strong> (רמת גן) &nbsp;·&nbsp;
+            <strong>רמת אפעל</strong> (רמת גן) &nbsp;·&nbsp;
+            <strong>אורט רבין</strong> (גן יבנה) &nbsp;·&nbsp;
+            <strong>מוריה</strong> (חדרה) &nbsp;·&nbsp;
+            <strong>לפיד</strong> (הוד השרון) &nbsp;·&nbsp;
+            <strong>לב טוב</strong> (הרצליה) &nbsp;·&nbsp;
+            <strong>בית אבי</strong> (אבן יהודה) &nbsp;·&nbsp;
+            <strong>אלון</strong> (גבעתיים) &nbsp;·&nbsp;
+            <strong>קדם</strong> (בארותיים) &nbsp;·&nbsp;
+            <strong>מקיף ח'</strong> (ראשון לציון) &nbsp;·&nbsp;
+            <strong>יצחק שמיר</strong> &nbsp;·&nbsp; <strong>עירוני ט'</strong> &nbsp;·&nbsp; <strong>עמוס עוז</strong> &nbsp;·&nbsp; <strong>אליאנס</strong> &nbsp;·&nbsp; <strong>פרס שבח מופת</strong> &nbsp;·&nbsp; <strong>גימנסיה הרצליה</strong> (תל אביב)
+          </div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2016</span>
+        <div class="entry-content">
+          <div class="entry-show">עוזרת במאית — "אנה קרנינה"</div>
+          <div class="entry-role">במאית: איה קפלן &nbsp;|&nbsp; יורם לוינשטיין</div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2010–2012</span>
+        <div class="entry-content">
+          <div class="entry-show">ניהול צוות בידור — אילת</div>
+          <div class="entry-role">שנה כאשת צוות + שנתיים כמנהלת צוות &nbsp;|&nbsp; חברת "ק.מ.ר.א" (אלי רביבו)</div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2005–2008</span>
+        <div class="entry-content">
+          <div class="entry-show">מדריכה — תנועת נוער חצ"ב</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Education & Training -->
+    <section aria-label="השכלה והכשרה מקצועית">
+      <h2 class="section-title">השכלה והכשרה מקצועית</h2>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2015–2017</span>
+        <div class="entry-content">
+          <div class="edu-title">סטודיו למשחק ע"ש ניסן נתיב, ירושלים</div>
+          <div class="edu-sub">תוכנית לימודים מלאה — 3 שנים</div>
+          <div class="tech-tags">
+            <span class="tech-tag">סוזוקי</span>
+            <span class="tech-tag">קומדיה דל ארטה</span>
+            <span class="tech-tag">גרוטובסקי</span>
+            <span class="tech-tag">משחק מול מצלמה</span>
+<span class="tech-tag">מספרי סיפורים</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2014</span>
+        <div class="entry-content">
+          <div class="edu-title">מכינת משחק — יורם לוינשטיין</div>
+          <div class="edu-sub">שנת הכנה מקצועית</div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2014</span>
+        <div class="entry-content">
+          <div class="edu-title">קורס משחק מתקדמים — ששי סמוכה</div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2008</span>
+        <div class="entry-content">
+          <div class="edu-title">קורס משחק מול מצלמה</div>
+          <div class="edu-sub">שרה פון שוורצה, נתי רביץ, שרון אלכסנדר</div>
+        </div>
+      </div>
+
+      <div class="entry-row">
+        <span class="entry-yr" dir="ltr">2006</span>
+        <div class="entry-content">
+          <div class="edu-title">להקת תיאטרון — בית הספר "עתידים"</div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- Special Skills -->
+    <section aria-label="כישורים מיוחדים">
+      <h2 class="section-title">כישורים מיוחדים</h2>
+
+      <div class="skill-row">
+        <span class="skill-name">שירה וזמרה</span>
+        <span class="skill-desc">הופעות כזמרת-שחקנית בהבימה, החאן ואינקובטור ירושלים</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">הנחיה ובידור</span>
+        <span class="skill-desc">3+ שנים בצוותי בידור מקצועיים, כולל ניהול צוות — אילת</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">אלתור</span>
+        <span class="skill-desc">הכשרה מעמיקה באימפרוביזציה ובניית דמות ספונטנית</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">תיאטרון פיזי</span>
+        <span class="skill-desc">שיטת סוזוקי ושיטת גרוטובסקי — שליטה ביצירת גוף-קול-מרחב</span>
+      </div>
+      <div class="skill-row">
+        <span class="skill-name">צלילה</span>
+        <span class="skill-desc">רישיון 2 כוכבים — Prodive</span>
+      </div>
+
+    </section>
+
+    <div class="refs-badge-wrap">
+      <span class="refs-badge">המלצות ותעודות יינתנו על פי דרישה</span>
+    </div>
+
+  </main>
+</div>
+
+</body>
+</html>
